@@ -14,9 +14,9 @@ build/
 # Spring Boot configuration (sensitive)
 # ======================
 # Ignore real configuration files with secrets
-application.yml
+# application.yml is committed: it holds only ${ENV} placeholders
 application-*.yml
-application.properties
+
 application-*.properties
 
 # ======================

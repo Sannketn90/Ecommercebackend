@@ -1,0 +1,46 @@
+# All environment-specific values come from environment variables.
+# Defaults point to a local setup; secrets have no default and must be set.
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ecommerce}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  cache:
+    type: redis
+
+server:
+  port: ${SERVER_PORT:8085}
+  servlet:
+    context-path: /ecommerce
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:36000000}   # 10 hours
+
+payment:
+  service:
+    base-url: ${PAYMENT_SERVICE_BASE_URL:http://localhost:8081/api/v1/payments}
+
+logging:
+  level:
+    root: INFO
+    com.project.ecommerce: ${APP_LOG_LEVEL:INFO}
