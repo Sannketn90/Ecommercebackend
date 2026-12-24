@@ -94,7 +94,7 @@ public class GlobalExceptionHandler {
     // Generic fallback
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneralException(Exception ex) {
-        log.error("Unhandled exception occurred", ex); // ✅ full stacktrace console પર આવશે
+        log.error("Unhandled exception occurred", ex); // log the full stack trace
         return buildErrorResponse("Something went wrong", ErrorCode.INTERNAL_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
